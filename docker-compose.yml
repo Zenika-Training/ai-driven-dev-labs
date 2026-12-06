@@ -1,19 +1,19 @@
 services:
-  02-brownfield-backend:
+  backend:
     image: ghcr.io/astral-sh/uv:python3.12-bookworm
     working_dir: /app
     volumes:
-      - ./02-brownfield-backend:/app:z
+      - ./backend:/app:z
       - /app/.venv
     command: ["sh", "-c", "uv sync --frozen && uv run uvicorn petclinic.main:app --host 0.0.0.0 --port 8000 --reload"]
     ports:
       - "8000:8000"
 
-  02-brownfield-frontend:
+  frontend:
     image: node:22
     working_dir: /app
     volumes:
-      - ./02-brownfield-frontend:/app:z
+      - ./frontend:/app:z
       - /app/node_modules
     command: ["/bin/sh", "-c", "npm install && npm run dev -- --host 0.0.0.0"]
     ports:

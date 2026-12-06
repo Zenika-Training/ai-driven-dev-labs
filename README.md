@@ -15,36 +15,19 @@
 ### Running with Docker
 If you don't have Python or Node, but you have docker, you can run the applications within docker as well. 
 
-Each application (greenfield and brownfield) has its own Docker Compose file. They cannot be run at the same time as they share the same ports.
-
-**Greenfield** (backend on `:8000`, frontend on `:5173`):
+Backend runs on `:8000`, frontend on `:5173`:
 ```bash
-docker compose -f docker-compose.greenfield.yml up
-```
-
-**Brownfield** (backend on `:8000`, frontend on `:5173`):
-```bash
-docker compose -f docker-compose.brownfield.yml up
+docker compose up
 ```
 
 ### Running Unit Tests in Docker
 
 With the containers running, use `docker compose exec` to run tests inside each container.
 
-**Greenfield:**
 ```bash
 # Backend
-docker compose -f docker-compose.greenfield.yml exec 01-greenfield-backend uv run pytest
+docker compose exec backend uv run pytest
 
 # Frontend
-docker compose -f docker-compose.greenfield.yml exec 01-greenfield-frontend npm test
-```
-
-**Brownfield:**
-```bash
-# Backend
-docker compose -f docker-compose.brownfield.yml exec 02-brownfield-backend uv run pytest
-
-# Frontend
-docker compose -f docker-compose.brownfield.yml exec 02-brownfield-frontend npm test
+docker compose exec frontend npm test
 ```
