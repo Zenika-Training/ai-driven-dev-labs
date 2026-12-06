@@ -12,7 +12,7 @@ async function bootstrap() {
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Petclinic API')
-    .setDescription('Brownfield petclinic backend API')
+    .setDescription('Petclinic backend API')
     .setVersion('0.0.1')
     .build();
   const swaggerDocument = SwaggerModule.createDocument(app, swaggerConfig);

@@ -1,12 +1,12 @@
-name: greenfield
+name: petclinic
 
 services:
-  01-greenfield-backend:
+  backend:
     image: node:22
     working_dir: /app
     volumes:
-      - ./01-greenfield-backend:/app:z
-      - 01-greenfield-backend-node-modules:/app/node_modules
+      - ./backend:/app:z
+      - backend-node-modules:/app/node_modules
     command: ["/bin/sh", "-c", "if [ ! -d node_modules/better-sqlite3 ]; then npm ci --prefer-offline --no-audit --fund=false; fi && npm run dev"]
     ports:
       - "8080:8080"
@@ -15,18 +15,18 @@ services:
       NPM_CONFIG_FETCH_RETRY_MINTIMEOUT: "20000"
       NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT: "120000"
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/api/v1/pets').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/api/v1/pet').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 10s
       timeout: 5s
       retries: 12
       start_period: 30s
 
-  01-greenfield-frontend:
+  frontend:
     image: node:22
     working_dir: /app
     volumes:
-      - ./01-greenfield-frontend:/app:z
-      - 01-greenfield-frontend-node-modules:/app/node_modules
+      - ./frontend:/app:z
+      - frontend-node-modules:/app/node_modules
     command: ["/bin/sh", "-c", "if [ ! -x node_modules/.bin/vite ]; then npm ci --prefer-offline --no-audit --fund=false; fi && npm run dev -- --host 0.0.0.0"]
     ports:
       - "5173:5173"
@@ -47,5 +47,5 @@ networks:
     driver: bridge
 
 volumes:
-  01-greenfield-backend-node-modules:
-  01-greenfield-frontend-node-modules:
+  backend-node-modules:
+  frontend-node-modules:

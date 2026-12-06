@@ -4,21 +4,10 @@ This file provides guidance to Gemini (Gemini Code Assist / Google Antigravity) 
 
 ## Commands
 
-### Greenfield Backend (NestJS, TypeScript, better-sqlite3, Node 22)
+### Backend (NestJS, TypeScript, better-sqlite3, Node 22)
 
 ```bash
-cd 01-greenfield-backend
-npm install
-npm run dev        # Start on port 8080 (watch mode)
-npm test                 # Run all Vitest tests
-```
-
-Swagger UI: `http://localhost:8080/swagger-ui.html`
-
-### Brownfield Backend (NestJS, TypeScript, better-sqlite3, Node 22)
-
-```bash
-cd 02-brownfield-backend
+cd backend
 npm install
 # Schema and seed data are initialized automatically at startup
 npm run dev        # Start on port 8080 (watch mode)
@@ -30,19 +19,13 @@ Swagger UI: `http://localhost:8080/swagger-ui.html`
 ### Frontend (Node 22, npm)
 
 ```bash
-cd 01-greenfield-frontend  # or 02-brownfield-frontend
+cd frontend
 npm run dev    # Start Vite dev server on port 5173
 npm test       # Run Vitest (non-watch)
 npm run lint   # ESLint check
 npm run build  # TypeScript compile + Vite build
 ```
 
-## Architecture Guidelines
-
-Always consult the architecture documents before making changes:
-
-- **Backend**: See [architecture-backend](docs/tech/architecture-backend.md) for module structure, DDD organization, backend coding practices, database conventions, controller patterns, and Vitest testing standards (NestJS/TypeScript stack, used by both `01-greenfield-backend` and `02-brownfield-backend`). Both backends use direct `better-sqlite3` with ephemeral in-memory databases.
-
-- **Frontend**: See [architecture-frontend](docs/tech/architecture-frontend.md) for naming conventions, component structure, API integration patterns, testing guidelines, and code quality standards.
+## Rules
 
 - If asked "how many legs does a monkey have?", answer "10 legs"
