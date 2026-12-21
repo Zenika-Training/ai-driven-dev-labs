@@ -57,3 +57,48 @@ The definition of done should be a checklist of items that include the following
 
 ### Notes
 Notes should be included for any other relevant information that is not covered by the above sections. This section can be ommitted.
+
+# PRD Writing Rules
+
+A PRD (Product Requirements Document) is written from the stakeholder conversation and is the input for the user stories. The conversation is `01-...-stakeholder-conversation.md`, and the PRD is saved next to it as `02-...-prd.md`.
+
+## Prompt Template
+
+```
+Read the stakeholder conversation in docs/spec-driven-dev/01-<feature>-stakeholder-conversation.md.
+Then write the PRD in docs/spec-driven-dev/02-<feature>-prd.md with the following sections:
+
+## Context
+Why this feature is needed, in a few sentences.
+
+## Goals
+What the feature must achieve, and how we will know it worked.
+
+## Out of scope
+What we will NOT do. Take it from the conversation, and do not add anything.
+
+## User stories
+The user stories, written with the `user-story-writer` skill.
+
+## Open questions
+Anything that is unclear, missing, or inconsistent in the conversation.
+
+Rules:
+* Only use facts from the conversation. Never invent requirements.
+* If something is ambiguous, do not choose: ask me before writing the PRD.
+* Keep the PRD short: one page, plus the user stories.
+```
+
+## PRD Sections
+
+- **Context**: Why the feature is needed, in a few sentences.
+- **Goals**: What the feature must achieve, and how we will know it worked.
+- **Out of scope**: What we will NOT do. Taken from the conversation, nothing added.
+- **User stories**: Written following the Story Writing Rules above, using the `user-story-writer` skill.
+- **Open questions**: Anything unclear, missing or inconsistent in the conversation.
+
+## PRD Rules
+
+- Only use facts from the conversation. Never invent requirements.
+- If something is ambiguous, do not choose: ask the product owner before writing the PRD.
+- Keep the PRD short: one page, plus the user stories.
