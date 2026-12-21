@@ -2,11 +2,11 @@
 
 Stack: NestJS (TypeScript), SQLite, Vitest
 
-Both backends (`01-greenfield-backend` and `02-brownfield-backend`) use `better-sqlite3` directly with in-memory SQLite databases.
+The backend (`backend`) uses `better-sqlite3` directly with in-memory SQLite databases.
 
 # Modules
     - should be split by domain, not layer (we use DDD style)
-    - Inside folder '01-greenfield-backend' or '02-brownfield-backend', always create new code inside a domain subfolder under `src/` (eg: `src/pet`, `src/invoice`), following Nest's module structure: `<domain>.module.ts`, `<domain>.controller.ts`, `<domain>.service.ts`, `<domain>.repository.ts`
+    - Inside folder 'backend', always create new code inside a domain subfolder under `src/` (eg: `src/pet`, `src/invoice`), following Nest's module structure: `<domain>.module.ts`, `<domain>.controller.ts`, `<domain>.service.ts`, `<domain>.repository.ts`
 
 # Backend Coding practices
     - as much as possible, functions should be single responsibility. If a function is doing more than one thing, split it into several functions
@@ -18,7 +18,7 @@ Both backends (`01-greenfield-backend` and `02-brownfield-backend`) use `better-
 
 
 ## Database
-- `01-greenfield-backend` and `02-brownfield-backend`: define schema SQL in `src/database/schema.ts`, seed data in `src/database/seed.ts`, and initialize both through `DatabaseService` during application startup
+- `backend`: define schema SQL in `src/database/schema.ts`, seed data in `src/database/seed.ts`, and initialize through `DatabaseService` during application startup
 - when writing seed data, always make sure records are inserted in the right order, so we do not violate required (non-nullable) fields or foreign key constraints
 - both databases are ephemeral and reset whenever the corresponding process restarts
 

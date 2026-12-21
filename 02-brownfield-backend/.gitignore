@@ -1,9 +1,0 @@
-node_modules/
-dist/
-coverage/
-
-# Local environment
-.env
-
-### macOS ###
-.DS_Store
