@@ -1,3 +1,47 @@
-.VSCodeCounter/
+# OS
 .DS_Store
+
+# IDEs and editors
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/extensions.json
+.VSCodeCounter/
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated
+.sts4-cache
+*.swp
+
+# Java / Maven build output
+target/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+
+# Node / frontend
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+coverage/
+
+# Python
 __pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Logs and local config
+*.log
+logs/
+.env
+.env.*
+!.env.example
+*.local
